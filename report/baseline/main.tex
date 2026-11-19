@@ -1,0 +1,945 @@
+% TaRL Malawi baseline report. Compile with pdflatex twice.
+% Writing lead: Muiz Olasupo. Analysis lead: Ming Wu.
+% Markers: \mingwu = box for Ming's sections; \ming{...} = red note for Ming.
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,threeparttable,multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% Layout
+\onehalfspacing
+\setlength{\parskip}{4pt}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TaRL-Informed Remediation in Malawi}
+\fancyhead[R]{\small Baseline Report}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Project macros
+% Placeholder box for Ming's sections
+\newcommand{\mingwu}{%
+  \par\medskip\noindent
+  \fcolorbox{blue!60!black}{blue!5}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \centering\textbf{[Ming Wu here]}}}%
+  \par\medskip}
+
+% Red note for Ming
+\newcommand{\ming}[1]{\par\noindent\textcolor{red}{\textbf{Ming Wu:} #1}\par}
+
+% Labels for treatment and comparison
+\newcommand{\T}{\text{T}}
+\newcommand{\Cn}{\text{C}}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Teaching at the Right Level-Informed Remediation in Malawi\par}
+  \vspace{0.4cm}
+  {\Large A Randomised Evaluation in Karonga and Machinga\par}
+  \vspace{1cm}
+  {\Large\bfseries Baseline Report\par}
+  \vspace{1.5cm}
+
+  \begin{tabular}{c@{\hspace{2cm}}c}
+    Todd Pugatch & Esme Kadzamira \\
+    {\small University at Buffalo} & {\small University of Malawi} \\[0.6cm]
+    Muiz Olasupo & Ming Wu \\
+    {\small University at Buffalo} & {\small University at Buffalo}
+  \end{tabular}
+
+  \vspace{1.5cm}
+  {\large This draft: November 16, 2026\par}
+  \vspace{0.3cm}
+  {\large\itshape Work in progress\par}
+
+  \vfill
+  \begin{minipage}{0.9\linewidth}
+    \small
+    \noindent We thank Innovations for Poverty Action (IPA) Malawi for
+    leading fieldwork, in particular Charles Amuku, Sarah Kabay, Mervin
+    Kadzuwa, Cody Costakis and Maria Jose Torres Herrera. We are grateful to
+    the Ministry of Education, Science and Technology (MoEST), VVOB, TaRL
+    Africa and the district education offices of Karonga and Machinga for
+    their collaboration. The study is supported by the FCDO SCALE programme.
+  \end{minipage}
+\end{titlepage}
+
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+
+\section{Introduction}
+\label{sec:intro}
+
+Learning levels in Malawi are very low. Only 18.9 percent of children aged
+7 to 14 have foundational reading skills, and only 12.6 percent have
+foundational numeracy skills \citep{mics2021}. To raise these levels, the
+Ministry of Education, Science and Technology (MoEST) has introduced several
+reforms, including the National Mathematics Curriculum Reform (NMCR), a
+structured pedagogy programme for the early grades. A randomised evaluation
+of the NMCR found that it raised numeracy for the average learner, but the
+gains were concentrated among stronger and less poor learners, and the
+programme did not improve learning for the children who were furthest
+behind or the poorest \citep{nchadze2025}.
+
+This result led MoEST to consider whether a remediation model based on
+Teaching at the Right Level (TaRL) could complement the NMCR and reach the
+children it left behind. Under TaRL, teachers assess children, group them
+by what they can actually do rather than by age or standard, and teach each
+group at its level. Randomised evaluations in India and Ghana have found
+that this
+approach improves learning \citep{banerjee2007,banerjee2016,duflo2024}, and
+the Global Education Evidence Advisory Panel lists teaching by learning
+level as one of the most cost-effective ways to improve learning in low-
+and middle-income countries \citep{geeap2023}.
+
+MoEST piloted TaRL-informed remediation in 80 schools in Mchinji in the
+2025/26 school year, with technical support from VVOB and TaRL Africa. In
+the 2026/27 school year, the programme is being extended to Standards 3 and
+4 in Karonga and Machinga. We evaluate this extension with a randomised
+controlled trial (RCT) of 380 schools, of which 220 receive the programme
+and 160 form the comparison group. The evaluation will show whether the
+programme improves foundational literacy and numeracy, whether it benefits
+the learners who are furthest behind, and what it costs. MoEST will use
+this evidence in the remediation reform concept note that it is preparing
+for the World Bank under the Malawi Foundational Learning Programme (MFLP).
+
+This report describes the baseline survey, which IPA conducted from
+September 2026. The baseline has three uses. First, it measures learners'
+reading and mathematics skills before the programme, which allows us to
+test at endline whether the programme helps learners who started with the
+lowest skills. This is the main equity question of the study. Second, it
+allows us to check whether treatment and comparison schools were similar
+before the programme began. Third, controlling for baseline scores makes
+the endline impact estimates more precise.
+
+Section~\ref{sec:intervention} describes the intervention.
+Section~\ref{sec:design} presents the research design, sample and
+statistical power. Section~\ref{sec:instruments} describes the survey
+instruments, and Section~\ref{sec:datacollection} explains how the data were
+collected. Section~\ref{sec:results} presents baseline results.
+Section~\ref{sec:limitations} discusses limitations, and
+Section~\ref{sec:conclusion} sets out next steps.
+
+\section{The Intervention}
+\label{sec:intervention}
+
+\subsection{The Teaching at the Right Level approach}
+
+TaRL was developed by the Indian organisation Pratham \citep{banerjee2016}.
+In many classrooms, a large share of children are far behind the
+curriculum, and lessons pitched at grade level are too advanced for them.
+TaRL responds to this problem in four
+steps. Teachers first assess each child individually with a short oral test
+of reading and arithmetic. Children are then grouped by their current level
+rather than by age or standard. Each group works on activities and materials
+suited to its level, through whole-class, small-group and individual work.
+Finally, teachers reassess children at intervals and move them to a higher
+group as they progress.
+
+Evaluations in India show that the way the approach is delivered affects
+its results. Versions with dedicated time for remediation and close support
+for teachers produced large gains, while versions that left teachers to
+adopt the approach within normal lessons with little support produced
+small or no gains \citep{banerjee2016,banerjee2017}. The Malawian model
+is delivered by government teachers, with support from mentors within the
+government system (Section~\ref{sec:intervention-malawi}).
+
+\subsection{TaRL-informed remediation in Malawi}
+\label{sec:intervention-malawi}
+
+The Malawian model was developed by MoEST with VVOB and TaRL Africa. Following
+post-Covid reflections and a learning visit to Zambia in 2022, TaRL Africa
+carried out a feasibility
+study in May 2024, and MoEST confirmed in September 2024 that remediation
+would build on its existing reforms. The model was piloted in 80 schools in
+Mchinji across Standards 1 to 4 from January 2026. Findings from the pilot
+suggested that the model for Standards 3 and 4 had reached a minimum level
+of implementation quality, while the model for Standards 1 and 2 still
+needed further design work. For this reason, the
+extension to Karonga and Machinga, and therefore this evaluation, covers
+Standards 3 and 4 only. Table~\ref{tab:intervention} summarises the main
+features of the programme.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main features of the intervention}
+  \label{tab:intervention}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Feature & Description \\
+    \midrule
+    Target learners       & Standards 3 and 4 (Karonga and Machinga); Standards 1 to 4 (Mchinji) \\
+    Subjects              & Literacy (Chichewa and English) and numeracy \\
+    Facilitators          & Government teachers, supported by school, zonal and district mentors \\
+    Schools               & 220 treatment schools in Karonga and Machinga; 80 schools in Mchinji \\
+    Initial assessment    & One-on-one oral assessment of each learner by teachers, verified by mentors \\
+    Implementation period & 2026/27 school year \\
+    Implementing partners & MoEST, with technical support from VVOB and TaRL Africa \\
+    Evaluation partner    & IPA and the research team \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The programme is delivered through a four-level training cascade. National
+trainers train master trainers, who are ministry and district officials.
+Master trainers train mentors, and mentors train and support teachers.
+Mentors work at three levels: in the school (head teachers, deputy head
+teachers, section heads and senior teachers), in the zone (Primary
+Education Advisors, PEAs) and in the district. Training for national and
+master trainers also includes practice classes in which trainers lead
+lessons with learners. Table~\ref{tab:training} shows the planned
+sequence.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Planned training cascade for the 2026/27 school year}
+  \label{tab:training}
+  \small
+  \begin{threeparttable}
+    \begin{tabularx}{\linewidth}{@{}l c X l@{}}
+      \toprule
+      Activity & Days & Content & Timing \\
+      \midrule
+      National trainer training         & 10 & TaRL methodology, facilitation, assessment and monitoring tools & May 2026 \\
+      National trainer practice classes & 10 & Demonstration lessons in schools & June 2026 \\
+      Master trainer training           & 10 & TaRL methodology, facilitation, assessment and monitoring tools & June 2026 \\
+      Master trainer practice classes   & 10 & Demonstration lessons in schools & July 2026 \\
+      Head teacher and mentor training  & 6  & TaRL methodology, assessment and monitoring tools & August 2026 \\
+      Teacher training                  & 6  & TaRL methodology, assessment and monitoring tools & September 2026 \\
+      \bottomrule
+    \end{tabularx}
+    \begin{tablenotes}[flushleft]\footnotesize
+      \item \textit{Notes:} Planned timeline from the implementers'
+      programme overview of June 2026.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+In treatment schools, implementation starts with a one-on-one oral
+assessment of every Standard 3 and 4 learner. Teachers record each
+learner's level on a log sheet, and mentors verify these results. Mentors
+then review the results with teachers, after which
+learners are grouped by level and remediation sessions begin. The
+implementers regard the assessment as part of the intervention, since
+seeing their learners' actual levels encourages teachers to change how they
+teach. For this reason, the assessment was not conducted in comparison
+schools.
+
+\subsection{Theory of change}
+
+Figure~\ref{fig:toc} summarises how the programme is expected to work.
+Training and mentoring aim to give teachers the skills to assess learners, group
+them by level and teach each group at its level, and may also change
+teachers' views about how children learn. If teachers apply these practices
+regularly, learners who are behind should acquire foundational skills
+faster than they would otherwise. As the programme is aimed at learners who
+have fallen behind, its gains are expected to be largest at the bottom of
+the skill distribution.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.45cm and 0.35cm,
+      box/.style={draw=black, rounded corners=2pt, fill=white, align=center,
+                  text width=2.45cm, minimum height=3.2cm, font=\scriptsize},
+      head/.style={font=\scriptsize\bfseries, align=center, text width=2.45cm},
+      arr/.style={-{Stealth[length=2mm]}, thick}]
+    % Stage boxes
+    \node[box]                 (in)  {Training cascade\\[2pt] Mentoring by school, zonal and district mentors\\[2pt] TaRL materials};
+    \node[box, right=of in]   (act) {One-on-one oral assessment\\[2pt] Grouping by level\\[2pt] Level-appropriate activities};
+    \node[box, right=of act]  (out) {Teachers know each learner's level\\[2pt] Regular remediation sessions\\[2pt] Learners regrouped as they progress};
+    \node[box, right=of out]  (int) {Changed teacher beliefs and practice\\[2pt] More teaching at the learner's level};
+    \node[box, right=of int]  (fin) {Higher EGRA and EGMA scores\\[2pt] Larger gains for learners furthest behind};
+    % Stage headers
+    \foreach \n/\t in {in/Inputs, act/Activities, out/Outputs, int/Intermediate outcomes, fin/Final outcomes}
+      \node[head, anchor=south] at ($(\n.north)+(0,3pt)$) {\t\strut};
+    % Arrows
+    \foreach \a/\b in {in/act, act/out, out/int, int/fin}
+      \draw[arr] (\a) -- (\b);
+  \end{tikzpicture}
+  \caption{Theory of change}
+  \label{fig:toc}
+  \par\smallskip
+  \parbox{0.95\linewidth}{\footnotesize\textit{Notes:} Authors' summary
+  based on programme documents from the implementers and IPA.}
+\end{figure}
+
+\section{Research Design}
+\label{sec:design}
+
+\subsection{Research questions}
+
+The evaluation addresses three main questions:
+
+\begin{enumerate}
+  \item What is the effect of TaRL-informed remediation on the foundational
+        literacy and numeracy of Standard 3 and 4 learners, measured with
+        EGRA and EGMA?
+  \item Do the effects differ by learners' baseline skill level and by
+        household poverty? In particular, does the programme benefit the
+        learners who did not benefit from the NMCR?
+  \item How cost-effective is the programme?
+\end{enumerate}
+
+\noindent Secondary questions concern implementation fidelity and head
+teachers' beliefs about teaching at the learner's level. These questions
+will be answered at endline;
+the baseline provides the data needed to answer them.
+
+\subsection{Sample and randomisation}
+
+The sample covers 380 public primary schools in the 31 education zones of
+Karonga (182 schools in 13 zones) and Machinga (198 schools in 18 zones).
+In line with MoEST's plan to reach 110 schools in each district, 220
+schools were assigned to treatment and 160 to comparison.
+
+Randomisation took place at two levels. Within each district, zones were
+first randomly assigned to one of three types: \emph{All Treatment} zones,
+in which every school receives the programme; \emph{All Comparison} zones,
+in which no school receives it; and \emph{Mixed} zones, in which individual
+schools were randomly assigned to treatment or comparison. About one third
+of the zones in each district went to each type. Assigning whole zones
+reduces the risk of spillovers through zonal support, as PEAs work with all
+schools in their zone. The Mixed zones allow treatment and comparison
+schools in the same
+zone to be compared, which removes differences between zones and improves
+precision.
+
+To improve balance between groups, the team used re-randomisation
+\citep{morgan2012}. In each district, 5,000 candidate assignments with
+exactly 110 treatment schools were drawn. Each candidate was scored on the
+largest standardised difference between arms, and between zone types, in
+school characteristics from administrative data: school feeding,
+participation in the BEFIT study, double-shift status, location
+(semi-urban, rural or most rural), number of staff, share of female staff,
+school size and number of staff by role. Zone size was also balanced across
+zone types. The candidate with the smallest maximum imbalance was selected.
+The random seed and code are stored for replication. Table~\ref{tab:sample}
+shows the final assignment.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Final assignment of zones and schools}
+  \label{tab:sample}
+  \small
+  \begin{threeparttable}
+    \begin{tabular}{@{}ll ccc c@{}}
+      \toprule
+      & & \multicolumn{3}{c}{Schools} & \\
+      \cmidrule(lr){3-5}
+      District & Zone type & Treatment & Comparison & Total & Zones \\
+      \midrule
+      \multirow{4}{*}{Karonga}
+        & All Treatment  & 64  & 0   & 64  & 4  \\
+        & All Comparison & 0   & 46  & 46  & 4  \\
+        & Mixed          & 46  & 26  & 72  & 5  \\
+        \cmidrule(l){2-6}
+        & Subtotal       & 110 & 72  & 182 & 13 \\
+      \midrule
+      \multirow{4}{*}{Machinga}
+        & All Treatment  & 70  & 0   & 70  & 6  \\
+        & All Comparison & 0   & 62  & 62  & 6  \\
+        & Mixed          & 40  & 26  & 66  & 6  \\
+        \cmidrule(l){2-6}
+        & Subtotal       & 110 & 88  & 198 & 18 \\
+      \midrule
+      \multicolumn{2}{@{}l}{Total} & 220 & 160 & 380 & 31 \\
+      \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]\footnotesize
+      \item \textit{Notes:} Assignment from the final randomisation file.
+      In Mixed zones, the share of schools assigned to treatment ranges from
+      0.50 to 0.67.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+\ming{Table~\ref{tab:sample} comes from the randomisation list (the IE
+completion spreadsheet). Please use it to merge treatment status for the
+balance tables.}
+
+\subsection{Statistical power}
+\label{sec:power}
+
+Power calculations were carried out before the baseline using a
+three-level model in which learners are nested in schools and schools in
+zones. The calculations assume that 6.5 percent of the variance in test
+scores lies between zones, 14.7 percent between schools within a zone and
+the rest between learners. They also assume that baseline scores explain 45
+percent of the variance in endline scores, a two-sided test at the 5
+percent level and 80 percent power. When literacy and numeracy are treated
+as two primary outcomes, the significance level is adjusted following
+\citet{mcconnell2015}:
+\begin{equation}
+  \alpha_{\text{adj}} = 1-(1-\alpha)^{1/\sqrt{k}} = 1-(0.95)^{1/\sqrt{2}} \approx 0.036 ,
+  \label{eq:alphaadj}
+\end{equation}
+where $k=2$ is the number of primary outcomes.
+
+The sample per school is ten learners, five from Standard 3 and five from
+Standard 4. An earlier plan assessed twelve learners per school. Moving from
+twelve to ten learners raised the design-stage minimum detectable effect
+(MDE) from 0.114 to 0.116 SD while reducing the number of assessments by
+760, so the team adopted the smaller sample to keep fieldwork within budget
+and time. Table~\ref{tab:power} reports the design-stage MDEs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Design-stage minimum detectable effects (SD)}
+  \label{tab:power}
+  \small
+  \begin{threeparttable}
+    \begin{tabular}{@{}l c c cc@{}}
+      \toprule
+      & & One outcome & \multicolumn{2}{c}{Two outcomes} \\
+      & & ($\alpha=0.05$) & \multicolumn{2}{c}{($\alpha_{\text{adj}}=0.036$)} \\
+      \cmidrule(lr){3-3}\cmidrule(lr){4-5}
+      School attrition & Schools (\T/\Cn) & MDE & MDE & Power at 0.15 SD \\
+      \midrule
+      0\%  & 220 / 160 & 0.116 & 0.122 & 0.934 \\
+      5\%  & 209 / 152 & 0.119 & 0.125 & 0.922 \\
+      10\% & 198 / 144 & 0.123 & 0.129 & 0.907 \\
+      15\% & 187 / 136 & 0.126 & 0.133 & 0.890 \\
+      20\% & 176 / 128 & 0.130 & 0.137 & 0.870 \\
+      \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]\footnotesize
+      \item \textit{Notes:} Ten learners per school; zone ICC 0.065;
+      school ICC 0.147; ANCOVA $R^2 = 0.45$; 80 percent power. Power at
+      0.15 SD refers to the two-outcome case.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+These calculations treat each school as an independent observation, with
+the zone variance added to the school variance. In this design, however,
+all schools in an All Treatment or All Comparison zone share the same zone
+effect, so they carry less independent information than the calculation
+assumes. Under the same assumptions, the figures in Table~\ref{tab:power}
+are therefore lower bounds on the true MDE. Section~\ref{sec:res-power}
+updates the calculations with the
+realised sample, the actual assignment and intraclass correlations
+estimated from the baseline data.
+\ming{Please make sure the updated MDE allows for the shared zone effect in
+All Treatment and All Comparison zones (under the design ICCs this gives
+about 0.15 SD with GLS and about 0.19 SD with zone-clustered OLS).}
+
+\subsection{Estimation strategy}
+
+The power calculations in Section~\ref{sec:power} assume that endline
+scores will be analysed while controlling for baseline scores, an approach
+known as ANCOVA. ANCOVA is more precise than comparing changes in scores,
+and the gain is largest when scores are only weakly correlated over time
+\citep{mckenzie2012}. The
+proposed specification is
+\begin{equation}
+  Y^{1}_{isz} = \alpha + \beta\,\T_{s} + \gamma\,Y^{0}_{isz}
+               + \mathbf{X}_{isz}'\boldsymbol{\delta} + \mu_{d} + \varepsilon_{isz},
+  \label{eq:ancova}
+\end{equation}
+where $Y^{1}_{isz}$ is the endline EGRA or EGMA score of learner $i$ in
+school $s$ and zone $z$, $\T_{s}$ indicates that school $s$ was assigned to
+treatment, $Y^{0}_{isz}$ is the learner's baseline score, $\mathbf{X}_{isz}$
+is a vector of baseline covariates and $\mu_{d}$ is a district fixed
+effect. The coefficient $\beta$ is the intention-to-treat effect. Since
+treatment is correlated within zones, standard errors would be clustered by
+zone; with only 31 zones, the wild cluster bootstrap gives more reliable
+inference \citep{cameron2008}. To answer the equity question, treatment
+would be interacted with indicators for baseline skill terciles and for
+household poverty, the two groups that did not benefit from the NMCR. This
+specification is a proposal; the final version will be agreed by the PIs
+and registered in a pre-analysis plan before endline.
+
+\section{Survey Instruments}
+\label{sec:instruments}
+
+The baseline used two instruments, a child assessment and a school
+characteristics survey. Both were programmed in SurveyCTO and administered
+on tablets. The research team developed them with IPA and reviewed them
+with VVOB and TaRL Africa through the SCALE Research Working Group.
+
+\subsection{Child assessment}
+
+The child assessment was administered to each sampled learner
+individually. Test items were in Chichewa, while instructions could be
+given in Chichewa, Chitumbuka or English. Table~\ref{tab:instrument} lists
+the modules.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Modules of the child assessment}
+  \label{tab:instrument}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Module & Content \\
+    \midrule
+    Basic demographics      & Age, sex, standard and home language; whether the mother can read and whether she can write; roof and floor material of the home; whether the child skipped a meal in the past week; six household assets; dairy consumption in the past two weeks \\
+    EGRA                    & Five reading subtasks, from letter-level skills to oral reading fluency and reading comprehension \\
+    Listening comprehension & Picture-pointing vocabulary items; literal and inference questions on a short passage read aloud \\
+    EGMA                    & Numeracy subtasks, including number identification, number discrimination, and addition and subtraction at two levels \\
+    Recontact information   & Names of the child's parents and village of residence \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The Early Grade Reading Assessment (EGRA) is an oral test of the skills
+children need to read with understanding, from knowledge of letters and
+sounds to fluent reading of a short passage and answering questions about
+it \citep{rti2016}. Our version has five subtasks. The standard EGRA
+listening comprehension subtask was removed, since the separate listening
+comprehension module covers the same skill.
+\ming{Please confirm the names of the five EGRA subtasks from the data
+(your code has letter, syllable and word reading). Per-minute rates for
+these three are on hold until the timer setting (60 vs 120 seconds) is
+confirmed with IPA.}
+
+Listening comprehension shows whether a child understands spoken language,
+which supports reading with understanding and is needed to follow lessons.
+The module uses items from the Global Proficiency Framework for
+Reading \citep{gpf2020}: four vocabulary items in which the child points to
+the picture of a word read aloud, and eight questions on a short passage
+read aloud to the child, half asking for information stated in the passage
+and half requiring a simple inference.
+
+The Early Grade Mathematics Assessment (EGMA) is an oral test of early
+numeracy covering number recognition, comparison of quantities and basic
+operations \citep{rti2014}. Level 2 addition and subtraction items are
+given only to learners who answer at least one Level 1 item correctly.
+\ming{Please confirm the final list of EGMA subtasks and the rule for
+giving Level 2 items.}
+
+In choosing subtasks, the team weighed testing time against the risk of
+floor effects. Learners in Karonga and Machinga may score zero on more
+advanced subtasks, and the equity analysis depends on telling apart
+learners at the bottom of the distribution. Lower-level subtasks are
+therefore important for this study.
+
+Since there was no household survey, poverty is measured through questions
+that Standard 3 and 4 learners can answer. The asset items (electricity,
+television, \emph{mbaula} or brazier, gas or electric stove, iron, and sofa)
+follow those used in a recent randomised evaluation in Zambia. Mother's
+education was not
+asked, as children often do not know it; instead, children were asked
+whether their mother can read and whether she can write. These items will
+be combined into an index to define the poverty subgroups.
+\ming{Please state how the poverty index is built (for example, a summary
+index of the asset items) and check that the items vary enough.}
+
+\subsection{School characteristics survey}
+
+The school characteristics survey was answered by the head teacher and has
+three parts. The first part guides the enumerator through the random
+selection of learners from the school register (Section~\ref{sec:sampling}).
+It was placed at the start of the survey so that child assessments could
+begin while the supervisor completed the rest of the school survey. The
+second part covers general school characteristics such as enrolment,
+staffing and infrastructure. The third part asks the head teacher to rate a
+set of statements about assessment, grouping and teaching at the learner's
+level on a five-point scale (Appendix~\ref{app:beliefs}). The statements do
+not mention TaRL, and a neutral definition of ``skill level'' is read
+before them, so that head teachers in treatment and comparison schools
+understand them in the same way.
+
+\section{Data Collection}
+\label{sec:datacollection}
+
+\subsection{Ethics and permissions}
+
+The study was reviewed by the National Committee on Research in the Social
+Sciences and Humanities (NCRSH) in Malawi and by the IPA Institutional
+Review Board. Under the agreed protocol, schools were told that they had
+been selected for a research study but not their treatment status. Each
+learner gave assent before the assessment, and a learner who declined was
+replaced by the next learner on the sampling list.
+
+\subsection{Training and piloting}
+
+Senior field officers were trained in late August 2026 and helped to
+finalise translations and pre-test the instruments. Field officers were
+then trained in early September. During training, two changes were made to
+the instruments: the learner sampling module was moved to the start of the
+school survey, and the listening comprehension module was placed between
+EGRA and EGMA. Under the field protocol, learners with visual impairments
+were given large-print materials, and sampled learners with hearing
+impairments or autism were replaced, as the oral instruments could not be
+administered to them
+reliably. The instruments were piloted in schools in Mchinji, which is not
+part of the evaluation sample, in mid-September.
+
+\subsection{Learner sampling}
+\label{sec:sampling}
+
+In each school, enumerators randomly selected five learners from Standard 3
+and five from Standard 4 using the sampling module in SurveyCTO. The
+sampling frame was the previous year's enrolment register. Enrolment is
+still changing early in the school year, and using the previous year's
+register reduces the chance that these changes affect who is sampled. The
+current register was used only when the previous one was not
+available. If a sampled learner had not re-enrolled, the enumerator moved
+to the next learner on the list. The target sample was 3,800 learners in
+380 schools.
+\ming{Please check how Standard 3 and 4 were defined on the previous year's
+register (for example, last year's Standard 2 and 3 lists) so this
+paragraph can say it exactly.}
+\ming{Please add the number of assent refusals and replacements.}
+
+\subsection{Fieldwork}
+
+Data collection started in late September 2026, with three teams in each
+district. Schools were visited zone by zone, which kept travel between
+schools manageable. The order in which zones were visited was randomised,
+so that school characteristics did not determine when a school was
+visited. Learners were called one at a time, so that classes were not disrupted.
+
+In the first days of fieldwork, the child assessment took about 51 minutes
+per learner, longer than the 30 to 40 minutes planned. By the end of
+September, the average had fallen to about 42 minutes. The school
+characteristics survey took about one hour and eight minutes.
+\ming{These durations come from IPA field updates. Please replace them with
+the mean and median from the data.}
+
+\subsection{Data quality}
+
+IPA ran high-frequency checks (HFCs) on both surveys during fieldwork and
+regularly shared de-identified data with the research team. The checks
+covered survey duration, enumerator productivity, missing values, duplicate
+identifiers and outliers. Problems found through the checks, such as
+duplicate learner identifiers, missing school EMIS numbers and unusual
+patterns in timed subtasks for some enumerators, were raised in debriefing
+sessions with field teams and corrected in the data. No back-checks were
+planned for the child assessment, since its programming prevents
+enumerators from skipping levels. For the school survey, back-checks were
+planned only for
+cases in which reported information differed from the administrative data
+used for randomisation.
+\ming{Please add a sentence summarising the main flags from 01\_clean.do
+(duplicate child IDs, age recorded as 0, timer mismatch) and how many
+records each affects.}
+
+\subsection{Challenges}
+
+Fuel shortages in both districts repeatedly kept teams from the field,
+sometimes for more than a day. IPA arranged hired vehicles in advance and,
+where possible, field officers used public transport. Some field officers
+also withdrew during fieldwork, and IPA trained six additional field
+officers, who joined the teams in mid-October.
+
+Conditions in schools further slowed progress. Attendance registers were
+often not ready when teams arrived, despite advance notice to head
+teachers. Most schools close between 12:30 and 13:00, which left little
+time to complete a second school on the same day. Delays also arose where
+head teachers were teaching and could not attend to the team at once, and
+where breaks for school feeding were long. Public holidays and school
+closures for church and religious events reduced the number of working
+days.
+
+With longer assessments and travel times, teams completed fewer schools
+per day than planned, and fieldwork continued beyond the original end date.
+A few schools could not be surveyed as planned. In Karonga, the school for
+the deaf (EMIS 505706) was not assessed, and one school in Chiwondo zone
+(EMIS 501974)
+could not be reached by car or motorbike. In Machinga, one school (EMIS
+501224) has no Standard 4. Section~\ref{sec:res-completion} reports final
+completion by district and arm.
+\ming{Please confirm the final status of EMIS 505706, 501974 and 501224 in
+the data.}
+
+\section{Baseline Results}
+\label{sec:results}
+
+\subsection{Survey completion}
+\label{sec:res-completion}
+\mingwu
+\ming{Completion by district and arm; include schools not visited and
+replacements.}
+\ming{Your draft tables use the 05\_10\_26 data delivery, which covers only
+part of the sample. Please rerun on the final delivery before the numbers
+go in.}
+
+\subsection{School characteristics}
+\label{sec:res-schools}
+\mingwu
+\ming{Waiting for the school-level data from IPA.}
+
+\subsection{Balance across treatment arms}
+\label{sec:res-balance}
+\mingwu
+\ming{Waiting for the school-level data. Treatment status is in the
+randomisation list (Section~\ref{sec:design}). Please include the
+administrative variables (location, feeding, BEFIT, double shift).}
+
+\subsection{Learner characteristics}
+\label{sec:res-learners}
+\mingwu
+\ming{From your draft learner tables (age, sex, home language, poverty items).}
+
+\subsection{Foundational literacy (EGRA)}
+\label{sec:res-egra}
+\mingwu
+\ming{From your draft EGRA tables by subtask, with zero-score shares.
+Report scores, not per-minute rates, until the timer issue is resolved.}
+
+\subsection{Listening comprehension}
+\label{sec:res-listening}
+\mingwu
+\ming{From your draft tables.}
+
+\subsection{Foundational numeracy (EGMA)}
+\label{sec:res-egma}
+\mingwu
+\ming{From your draft EGMA tables by subtask, with zero-score shares.}
+
+\subsection{Learning levels relative to grade-level expectations}
+\label{sec:res-grade}
+\mingwu
+\ming{Please propose the benchmark (for example, Standard 2 curriculum
+expectations) before this section is written.}
+
+\subsection{Learning, poverty and other learner characteristics}
+\label{sec:res-relationships}
+\mingwu
+\ming{Learning gaps by poverty, sex and home language.}
+
+\subsection{Head teacher beliefs}
+\label{sec:res-beliefs}
+\mingwu
+\ming{Waiting for the school-level data from IPA.}
+
+\subsection{Updated statistical power}
+\label{sec:res-power}
+\mingwu
+\ming{From your updated power calculation; see the note in
+Section~\ref{sec:power}.}
+
+\section{Limitations}
+\label{sec:limitations}
+
+The baseline was planned to finish before classroom activities began.
+Teacher training was scheduled for September, however, and fieldwork
+continued for several weeks after that. Learners in treatment schools
+visited late in the baseline may therefore have been exposed to the start
+of the programme, which could raise their baseline scores. This would
+affect both the balance check and the measurement of initial skill levels
+on which the equity analysis depends. The tablet records the start time of
+each assessment, so we can test whether the difference in baseline
+scores between treatment and comparison schools increases with the date of
+the visit. With schools visited zone by zone, this test relies mainly
+on Mixed zones, where treatment and comparison schools were visited at
+about the same time.
+\ming{This test needs treatment status merged with the assessment date;
+please add it once the randomisation list is merged.}
+
+Assessing ten learners per school allows school averages to be estimated,
+but it limits analysis within schools, for example by standard and sex in a
+single
+school. It also leaves little room for attrition, so tracking sampled
+learners at endline is important.
+
+The poverty measures are reported by children. Standard 3 and 4 learners
+may not know some household characteristics, and some assets may be rare in
+rural areas, so that the items vary little. The poverty index should be
+checked against other information before it is used to define subgroups.
+
+All learners were tested in Chichewa, but some learners in Karonga speak
+Chitumbuka or other languages at home, and some in Machinga speak Yao. Low
+scores may therefore partly reflect limited familiarity with Chichewa. The
+home language question allows us to examine this. Because schools were
+randomly assigned, home language should not differ systematically between
+treatment and comparison schools, and the balance tests will check this.
+\ming{Your data show Nkhonde/Ngonde, Ndali and Nyakyusa speakers in
+Karonga. Please confirm the home language shares so this paragraph can name
+them.}
+
+Finally, the previous year's register may not match current enrolment.
+Learners who joined the school this year are not on it, and learners who
+repeated a standard or left the school may be. Such learners may differ
+from others, so they should be identified in the data.
+\ming{Please check whether the data can identify repeaters.}
+
+\section{Next Steps}
+\label{sec:conclusion}
+
+The baseline records the reading and mathematics skills of Standard 3 and 4
+learners in the sample schools before the programme. This allows the endline to
+test both whether the programme improves learning on average and whether it
+reaches the learners who are furthest behind.
+\ming{Two or three sentences on the main baseline findings will go here
+once your tables are in.}
+
+The research team plans to register a pre-analysis plan before endline,
+specifying the primary outcomes, the subgroup analysis and how the
+limitations above will be handled. Implementation monitoring during the
+school year, in about 20 schools per district each term, will show whether
+the programme is delivered as designed, which is needed to interpret the
+impact estimates. Table~\ref{tab:timeline} shows the remaining timeline.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Evaluation timeline, 2026/27}
+  \label{tab:timeline}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \toprule
+    Period & Activity & Output \\
+    \midrule
+    Sep to Nov 2026  & Baseline survey in Karonga and Machinga & Baseline report \\
+    Terms 1 to 3     & Implementation monitoring; cost data collection & Evidence on implementation \\
+    Before endline & Pre-analysis plan & Registered analysis plan \\
+    June 2027        & Endline survey of Standards 3 and 4 & Impact estimates, including subgroup effects \\
+    July to Aug 2027 & Analysis of impact and cost-effectiveness & Preliminary results brief by mid-August \\
+    September 2027   & Delivery to MoEST & Full evidence package for the MFLP remediation reform concept note \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% References
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem[Banerjee et~al.(2017)]{banerjee2017}
+Banerjee, A., Banerji, R., Berry, J., Duflo, E., Kannan, H., Mukerji, S.,
+Shotland, M. and Walton, M. (2017).
+\newblock From proof of concept to scalable policies: Challenges and
+solutions, with an application.
+\newblock \emph{Journal of Economic Perspectives}, 31(4):73--102.
+
+\bibitem[Banerjee et~al.(2016)]{banerjee2016}
+Banerjee, A., Banerji, R., Berry, J., Duflo, E., Kannan, H., Mukerji, S.,
+Shotland, M. and Walton, M. (2016).
+\newblock Mainstreaming an effective intervention: Evidence from randomized
+evaluations of ``Teaching at the Right Level'' in India.
+\newblock NBER Working Paper 22746.
+
+\bibitem[Banerjee et~al.(2007)]{banerjee2007}
+Banerjee, A.~V., Cole, S., Duflo, E. and Linden, L. (2007).
+\newblock Remedying education: Evidence from two randomized experiments in
+India.
+\newblock \emph{Quarterly Journal of Economics}, 122(3):1235--1264.
+
+\bibitem[Cameron et~al.(2008)]{cameron2008}
+Cameron, A.~C., Gelbach, J.~B. and Miller, D.~L. (2008).
+\newblock Bootstrap-based improvements for inference with clustered errors.
+\newblock \emph{Review of Economics and Statistics}, 90(3):414--427.
+
+\bibitem[Duflo et~al.(2024)]{duflo2024}
+Duflo, A., Kiessel, J. and Lucas, A.~M. (2024).
+\newblock Experimental evidence on four policies to increase learning at
+scale.
+\newblock \emph{The Economic Journal}, 134(661).
+
+\bibitem[{GEEAP}(2023)]{geeap2023}
+Global Education Evidence Advisory Panel (2023).
+\newblock \emph{Cost-Effective Approaches to Improve Global Learning: What
+Does Recent Evidence Tell Us Are ``Smart Buys'' for Improving Learning in
+Low- and Middle-Income Countries?}
+\newblock World Bank, FCDO and UNICEF.
+
+\bibitem[McConnell and Vera-Hern{\'a}ndez(2015)]{mcconnell2015}
+McConnell, B. and Vera-Hern{\'a}ndez, M. (2015).
+\newblock Going beyond simple sample size calculations: A practitioner's
+guide.
+\newblock IFS Working Paper W15/17, Institute for Fiscal Studies.
+
+\bibitem[McKenzie(2012)]{mckenzie2012}
+McKenzie, D. (2012).
+\newblock Beyond baseline and follow-up: The case for more T in experiments.
+\newblock \emph{Journal of Development Economics}, 99(2):210--221.
+
+\bibitem[Morgan and Rubin(2012)]{morgan2012}
+Morgan, K.~L. and Rubin, D.~B. (2012).
+\newblock Rerandomization to improve covariate balance in experiments.
+\newblock \emph{Annals of Statistics}, 40(2):1263--1282.
+
+\bibitem[{NSO}(2021)]{mics2021}
+National Statistical Office (2021).
+\newblock \emph{Malawi Multiple Indicator Cluster Survey 2019--20, Survey
+Findings Report}.
+\newblock National Statistical Office, Zomba, Malawi.
+
+\bibitem[Nchadze et~al.(2025)]{nchadze2025}
+Nchadze, L., Acikol, A., French, E., Kadzamira, E. and Pugatch, T. (2025).
+\newblock Foundational numeracy at scale? Experimental evidence from Malawi.
+\newblock Working paper.
+
+\bibitem[{RTI International}(2014)]{rti2014}
+RTI International (2014).
+\newblock \emph{Early Grade Mathematics Assessment (EGMA) Toolkit}.
+\newblock RTI International, Research Triangle Park, NC.
+
+\bibitem[{RTI International}(2016)]{rti2016}
+RTI International (2016).
+\newblock \emph{Early Grade Reading Assessment (EGRA) Toolkit, Second
+Edition}.
+\newblock United States Agency for International Development, Washington,
+DC.
+
+\bibitem[{USAID et~al.}(2020)]{gpf2020}
+USAID, UNESCO Institute for Statistics, World Bank, FCDO and others (2020).
+\newblock \emph{Global Proficiency Framework: Reading and Mathematics}.
+\newblock Washington, DC.
+
+\end{thebibliography}
+
+% Appendix
+\clearpage
+\appendix
+\section{Head Teacher Belief Statements}
+\label{app:beliefs}
+
+Before the statements, the enumerator reads a definition of \emph{skill
+level} as a learner's current reading and mathematics skills, not the
+learner's age, standard or grade. The head teacher rates each statement
+from 1 (strongly disagree) to 5 (strongly agree), with an option for
+``don't know''. The statements refer to Standard 3 and 4 learners in the
+school.
+
+\ming{Please check this wording against the final school survey form when
+the school-level data arrive.}
+
+\begin{enumerate}
+  \item My teachers know the reading and mathematics skill level of each of
+        their learners.
+  \item Learners within a standard tend to have the same reading and
+        mathematics skills.
+  \item To improve skills, learners require teaching materials appropriate
+        for their skill level.
+  \item Learners learn best when in a classroom with mixed skill levels.
+  \item Learners need instruction specific to their current level of
+        skills.
+  \item Learners should be grouped according to age, regardless of skills.
+  \item Learners should be grouped according to skills, regardless of age.
+  \item Learners learn best when among peers with similar skills.
+  \item My teachers would be more effective if they could split their
+        classrooms into smaller groups of learners with similar skills.
+\end{enumerate}
+
+\end{document}
