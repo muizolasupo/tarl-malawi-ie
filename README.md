@@ -49,7 +49,7 @@ Outputs go to `output/`. The report is compiled from `report/baseline/main.tex`.
 
 | Item | Status |
 |---|---|
-| Baseline fieldwork | Ongoing (Sep to Nov 2026) |
+| Baseline fieldwork | Done (Sep to Nov 2026) |
 | Baseline cleaning | Draft (`01_clean.do`) |
 | Baseline report | Draft; results sections pending |
 | Pre-analysis plan | Not started |
