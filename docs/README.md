@@ -10,6 +10,6 @@ Add the files below to this folder as they become final.
 | Power analysis reports | Design-stage power, including 10 vs 12 learners per school |
 | PI meeting notes | Decisions on design, instruments and fieldwork |
 | Pre-analysis plan | To be registered before endline |
-| EGRA and EGMA toolkits | RTI International (links are enough) |
+| EGRA and EGMA toolkits | RTI International |
 
 Check with the team before adding notes or emails that name individuals.
