@@ -13,7 +13,7 @@
 *   2. Either add a line for your username below, or in Stata first
 *      cd into the project folder and then run:  do code/00_master.do
 *   3. Outputs: output/baseline_learner_tables.docx (all tables in Word),
-*      output/tex/*.tex (LaTeX tables for the report), figure PNGs in
+*      output/tex/ (one LaTeX file per table for the report), figure PNGs in
 *      output/, and logs in output/logs/. Requires Stata 18 (putdocx) and Stata/SE or MP
 *      (the school survey file has about 12,400 columns).
 * To update with a new data delivery: change ONLY the global raw below.
