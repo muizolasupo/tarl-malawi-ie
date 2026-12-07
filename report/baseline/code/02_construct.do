@@ -121,6 +121,22 @@ foreach domain in egra egma {
 label var z_egra "EGRA index (z, within standard)"
 label var z_egma "EGMA index (z, within standard)"
 
+* EGRA index without the two listening comprehension subtasks (lcb, lcc),
+* built the same way; used to compare districts (Table A5)
+local zl ""
+foreach s in `egra_short' {
+    if !inlist("`s'", "lcb", "lcc") local zl `zl' z_`s'
+}
+egen _nmiss = rowmiss(`zl')
+egen double _raw = rowtotal(`zl') if assessed & _nmiss == 0
+gen double z_read = .
+forvalues g = 3/4 {
+    qui sum _raw if `ref' & child_standard == `g'
+    replace z_read = (_raw - r(mean)) / r(sd) if child_standard == `g' & !missing(_raw)
+}
+drop _nmiss _raw
+label var z_read "EGRA index without listening comprehension (z, within standard)"
+
 * ---------------------------------------------------------------
 * 4. Oral reading fluency rate: kept as recorded; implausible values
 *    are flagged only (not changed), as agreed.

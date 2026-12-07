@@ -18,6 +18,7 @@
 *   Table A2  Balance within mixed zones (stage 2 of the randomization)
 *   Table A3  Treatment-comparison differences by assessment date
 *   Table A4  Balance across the four assignment groups
+*   Table A5  Learning outcomes by district
 * All numbers in the notes are computed from the data.
 * ==========================================================================
 cap log close
@@ -1399,6 +1400,71 @@ local d0 = string(`day0', "%tddd_Month_CCYY")
 local d1 = string(`day1', "%tddd_Month_CCYY")
 putdocx paragraph
 _note `"Notes: OLS regressions of the learning index; *** p<0.01, ** p<0.05, * p<0.1. Columns (1) to (4): learners in mixed zones, zone fixed effects, standard errors clustered by school in parentheses. Columns (5) to (8): all learners, district fixed effects, standard errors clustered by zone in parentheses. Columns (1), (2), (5) and (6): treatment, weeks since the first assessment day (`d0'; last assessment `d1') and their interaction; a positive interaction would mean that treatment learners assessed later scored relatively higher, as expected if they had already been exposed to the programme. Columns (3), (4), (7) and (8): treatment, fixed effects for each week of fieldwork (`nwk' weeks) and their interactions with treatment; the treatment coefficient is the gap in week 1, and the joint p-value tests that all treatment x week interactions are zero. Within mixed zones, comparison schools were assessed on average `wc' weeks and treatment schools `wt' weeks after the start of fieldwork (difference with zone fixed effects: `tw' weeks, SE `twse'). "'
+
+* ===============================================================
+* APPENDIX TABLE A5: learning outcomes by district
+* Machinga minus Karonga, controlling for standard, SEs clustered by zone
+* ===============================================================
+local etasks : char _dta[egra_subtasks]
+local mtasks : char _dta[egma_subtasks]
+local ne : word count `etasks'
+local nm : word count `mtasks'
+local nr = 1 + (1 + `ne' + 2) + (1 + `nm' + 1) + 1
+putdocx paragraph, style(Heading2)
+_ttl `"Table A5: Learning outcomes by district"'
+_newtab tA5 `nr' 4
+local c = 0
+foreach h in "Subtask" "Karonga" "Machinga" "Difference" {
+    local ++c
+    _cell tA5 1 `c' `"`h'"' "bold"
+}
+local r = 1
+foreach domain in egra egma {
+    local ++r
+    if "`domain'" == "egra" _cell tA5 `r' 1 `"Panel A: EGRA and listening comprehension (items correct)"' "bold italic"
+    else _cell tA5 `r' 1 `"Panel B: EGMA (items correct)"' "bold italic"
+    local tasks = cond("`domain'" == "egra", "`etasks'", "`mtasks'")
+    foreach s of local tasks {
+        local ++r
+        local v   : char pct_`s'[scorevar]
+        local m   : char pct_`s'[max]
+        local lab : char pct_`s'[lab]
+        local d = cond(`m' <= 10, 2, 1)
+        _cell tA5 `r' 1 `"`lab' (max `m')"' ""
+        _msd `v' if mach == 0, dec(`d')
+        _cell tA5 `r' 2 `"`r(s)'"' ""
+        _msd `v' if mach == 1, dec(`d')
+        _cell tA5 `r' 3 `"`r(s)'"' ""
+        _bal `v', by(mach) ctrl(i.child_standard) clus(zone_n) dec(`d')
+        _cell tA5 `r' 4 `"`r(s)'"' ""
+    }
+    if "`domain'" == "egra" local ilist "z_egra z_read"
+    else local ilist "z_egma"
+    foreach iv of local ilist {
+        local ++r
+        if "`iv'" == "z_egra" local ilab "EGRA index (z)"
+        if "`iv'" == "z_read" local ilab "EGRA index without listening (z)"
+        if "`iv'" == "z_egma" local ilab "EGMA index (z)"
+        _cell tA5 `r' 1 `"`ilab'"' ""
+        _msd `iv' if mach == 0, dec(2)
+        _cell tA5 `r' 2 `"`r(s)'"' ""
+        _msd `iv' if mach == 1, dec(2)
+        _cell tA5 `r' 3 `"`r(s)'"' ""
+        _bal `iv', by(mach) ctrl(i.child_standard) clus(zone_n) dec(2)
+        _cell tA5 `r' 4 `"`r(s)'"' ""
+        di as text "Table A5 `iv': Machinga - Karonga = `r(s)'"
+    }
+}
+local ++r
+_cell tA5 `r' 1 `"Learners (N)"' ""
+forvalues k = 0/1 {
+    qui count if mach == `k'
+    local n = r(N)
+    _cell tA5 `r' `=`k'+2' `"`n'"' ""
+}
+_rule tA5 `r'
+putdocx paragraph
+_note `"Notes: Assessed learners. Columns (1) and (2): means, standard deviations in parentheses. Column (3): Machinga minus Karonga, from an OLS regression on a Machinga indicator controlling for standard; standard errors clustered by zone (31 zones) in parentheses; *** p<0.01, ** p<0.05, * p<0.1. Indices are standardized within standard against the control group of both districts pooled. EGRA index without listening: sum of the z-scores of the six reading subtasks, standardized in the same way. Test items were in Chichewa (Section 4.1). "'
 
 putdocx save "$out/baseline_learner_tables.docx", replace
 log close
